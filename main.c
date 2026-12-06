@@ -6,7 +6,7 @@ int is_palindrome(char str[]);
 
 int main(void)
 {
-    char str[100];
+    char str[102];
     if (fgets(str, sizeof(str), stdin) != NULL)
     {
         // 改行文字を除去
@@ -25,6 +25,24 @@ int main(void)
 
 int is_palindrome(char str[])
 {
-    /* TODO: 大文字小文字同一視・英数字以外無視の回文判定 */
-    return 0;
+    size_t left = 0;
+    size_t right = strlen(str);
+    while (left < right)
+    {
+        if (!isalnum((unsigned char)str[left]))
+        {
+            left++;
+            continue;
+        }
+        if (!isalnum((unsigned char)str[right - 1]))
+        {
+            right--;
+            continue;
+        }
+        if (tolower((unsigned char)str[left]) != tolower((unsigned char)str[right - 1]))
+            return 0;
+        left++;
+        right--;
+    }
+    return 1;
 }
